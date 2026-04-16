@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Bütün səhifənin əsas dizaynı */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-image: url('https://i.ibb.co/LzQV22wn/df9f7a43cf7609c543403885eb3bfb66.png'); 
+    background-size: cover;           
+    background-position: center;      
+    background-repeat: no-repeat;   
+    background-attachment: fixed; /* Ekran sürüşsə də, şəkil yerində sabit qalır */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+/* Formun başlığı */
+h2{
+    text-align: center;
+}
+/* Əsas qeydiyyat kartı (Formun konteyneri) */
+    .qeydiyyat {
+    background-color: rgba(255, 255, 255, 0.8); /* Formun arxa fonu, bir az şəffaf */                               
+    border-radius: 15px;                          /* Künclər əyri */
+    max-width: 500px;                                                   
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);       
+    width: 90%;           /* Kiçik ekranlarda ekranın 90%-ni tutsun */
+    padding: 40px;
+}
+/* Giriş sahələrinin (input, textarea, select) ümumi dizaynı */
+    input, textarea, select {
+    width: 100%;        
+    padding: 10px;      
+    margin: 10px 0;     
+    border: 1px solid #ccc;
+    border-radius: 8px; 
+    font-size: 14px;
+}
+/* Sahə başlıqları (Ad, Soyad və s.) */
+  label {
+    font-weight: bold;
+    display: block;/* Başlığı yeni sətirdən başlayır */
+    margin-top: 10px;
+}
+/* Submit düyməsinin dizaynı */
+button {
+    background-color: #ffcc70;
+    color: black;
+    border: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+/* Düymənin üzərinə gələndə rəngin dəyişməsi (Hover effekti) */
+button:hover {
+    background-color: #ffb347;
+}
+.form{
+    text-align: left;
+}
+/* Alt hissədəki müəllif hüquqları mətni */
+.alt-metn{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+ 
+
+/* 2. MOBİL TELEFONLAR ÜÇÜN */
+
+@media screen and (max-width: 480px) {
+    .qeydiyyat {
+        padding: 20px;   
+        margin-top: 0; 
+        margin-bottom: 0;
+    
+    }
+
+    h2 {
+        font-size: 20px; 
+    }
+    input, textarea, select, button {
+        font-size: 16px; /* Mobildə rahat oxunması üçün */
+        padding: 10px;
+    }
+}  
+   

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <!--  <style>
+        body {
+    font-family: Arial, sans-serif;
+    padding: 50px;
+    background-image: url('https://i.ibb.co/LzQV22wn/df9f7a43cf7609c543403885eb3bfb66.png'); /* Buraya istifadə etmək istədiyin şəkilin yolu */
+    background-size: cover;           /* Şəkil bütün ekranı doldursun */
+    background-position: center;      /* Mərkəzə düzəlsin */
+    background-repeat: no-repeat;     /* Təkrar olmasın */          
+}
+h2{
+    text-align: center;
+}
+    .qeydiyyat {
+    background-color: rgba(255, 255, 255, 0.8); /* Formun arxa fonu, bir az şəffaf */
+    padding: 30px;                               /* İç boşluq */
+    border-radius: 15px;                          /* Künclər əyri */
+    max-width: 400px; 
+    margin: auto;     
+    margin-top: 80px;                       /* Formun maksimum eni */                              /* Mərkəzə düzəldir */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);       /* Az kölgə effekti */
+}
+    input, textarea, select {
+    width: 100%;        /* bütün formun enini tutsun */
+    padding: 10px;      /* iç boşluq */
+    margin: 10px 0;     /* elementlər arasında boşluq */
+    border: 1px solid #ccc;
+    border-radius: 8px; /* künclər yumru */
+    font-size: 14px;
+}
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+button {
+    background-color: #ffcc70;
+    color: black;
+    border: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #ffb347;
+}
+.form{
+    text-align: left;
+}
+
+.alt-metn{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+   
+   
+
+    </style>-->
+</head>
+<body>
+     <div class="qeydiyyat">
+        <h2>Mood journal</h2>
+        <form  id="moodForm" action="save.php" method="POST">
+            <div class="form">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="ad" placeholder="Example: Aziz" required><br>
+            </div>
+
+            <div class="form">
+                <label for="surname">Surname</label>
+                <input type="text" id="surname" name="soyad" placeholder="Example:Abdullayev" required>
+
+            </div>
+
+            <div class="form">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="tarix" required>
+            </div>
+
+            <div class="form">
+                <label for="Mood">Mood</label>
+                <select id="mood" name="mood" required>
+                    <option value="">Seçin</option>
+                    <option value="joy">😊 Joy</option>
+                    <option value="sadness">😢 Sadness</option>
+                    <option value="anger">😡 Anger</option>
+                    <option value="fear">😨 Fear</option>
+                    <option value="disgust">🤢 Disgust</option>
+                </select>
+
+            </div>
+
+            <div class="form">
+                <label for="reason"> Why do you feel this way?</label>
+                <textarea id="reason"name="sebeb" rows="4" placeholder="Qisa ve etrafli izah"required></textarea>
+            </div>
+
+            <button type="submit" class="gonder-btn">Submit</button>
+
+        
+        </form>
+
+         <div class="alt-metn">
+            © 2026 Mood Journal. Bütün hüquqlar qorunur.
+        </div>
+</div>
+   
+</div>
+
+<div id="resultPage" style="display: none; text-align: center;">
+    <div class="qeydiyyat" style="background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 20px;">
+        <h2 id="resultTitle" style="color: #333; margin-bottom: 20px;"></h2>
+        
+        <img id="moodChar" src="" alt="Inside Out" style="width: 180px; height: auto; border-radius: 15px; margin-bottom: 20px;">
+        
+        <div style="background: #fdfdfd; padding: 20px; border-radius: 15px; border-left: 6px solid #ffd700; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
+            <p id="adviceText" style="font-size: 18px; color: #444; line-height: 1.6; margin: 0;"></p>
+        </div>
+
+        <button onclick="location.reload()" style="margin-top: 25px; padding: 12px 25px; background: #333; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold;">Yenidən yoxla</button>
+    </div>
+</div>
+<!--<script>
+    const moodForm = document.getElementById('moodForm');
+const resultPage = document.getElementById('resultPage');
+
+// Inside Out Personajları və Məsləhətlər Bazası
+const aiDatabase = {
+    joy: {
+        charName: "Joy (Sevinc)",
+        img: "https://i.ibb.co/v6s8F2JX/joy.png", 
+        advices: [
+            "Bu möhtəşəm enerjini ətrafındakılarla bölüş! 🌟",
+            "Gözəl bir anı fotolentə al, gələcəkdə bu günü xatırlayarsan.",
+            "Bu gün yeni bir mahnı kəşf etmək üçün əla vaxtdır! 🎶"
+        ]
+    },
+    sadness: {
+        charName: "Sadness (Kədər)",
+        img: "https://i.ibb.co/3yZXhHyY/Sadness.png",
+        advices: [
+            "Kədərli olmaq zəiflik deyil, özünə vaxt ayır. 💙",
+            "Bir az isti çay iç və sevdiyin bir kitabı oxu.",
+            "Bəzən ağlamaq ruhu təmizləyir, sabah yeni bir gündür."
+        ]
+    },
+    anger: {
+        charName: "Anger (Qəzəb)",
+        img: "https://i.ibb.co/pvLhTf25/anger.png",
+        advices: [
+            "Dərin nəfəs al və 10-a qədər say. 😤",
+            "Bu enerjini idmana və ya yazı yazmağa yönəlt.",
+            "Bir stəkan soyuq su iç, hər şey qaydasına düşəcək."
+        ]
+    },
+
+    fear:{
+        charName: "Fear (Qorxu)",
+        img: "https://i.ibb.co/tTvhZqY8/fear.png",
+        advices: [
+            "Düşündüyündən daha cəsuransan! Kiçik addımlarla qorxunun üstünə get",
+            "Sakit nəfəs al, hər şey nəzarət altındadır.",
+            "Qorxu ehtiyatlı olmaq deməkdir, amma səni dondurmasına icazə vermə."
+        ]
+    },
+    disgust:{
+        charName: "Disgust (Tiksinti)",
+        img: "https://i.ibb.co/GvcHRXr9/disgust.png",
+        advices: [
+            "Yüksək standartların olması yaxşıdır, amma bu gün bir az daha elastik ol. 🤢",
+            "Ətrafındakı xırda gözəllikləri görməyə çalış.",
+            "Mükəmməllik axtarışı səni yormasın, bəzən 'yaxşı' kifayətdir."
+        ]
+    },
+};
+    
+moodForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Düyməni "Analiz edilir..." halına salırıq 
+    const submitBtn = moodForm.querySelector('button');
+    submitBtn.innerText = "AI analiz edir...";
+    submitBtn.disabled = true;
+
+    const name = document.getElementById('name').value;
+    const mood = document.getElementById('mood').value;
+
+    // 2 saniyəlik "süni" gözləmə (AI-ı simulyasiya edirik)
+    setTimeout(() => {
+        moodForm.parentElement.style.display = 'none'; 
+        resultPage.style.display = 'block';
+
+        const selectedData = aiDatabase[mood];
+        
+        // Təsadüfi məsləhət seçirik
+        const randomAdvice = selectedData.advices[Math.floor(Math.random() * selectedData.advices.length)];
+
+        document.getElementById('resultTitle').innerText = `Salam, ${name}! Sənin mood personajın: ${selectedData.charName}`;
+        document.getElementById('adviceText').innerText = randomAdvice;
+        document.getElementById('moodChar').src = selectedData.img;
+    }, 2000); 
+});
+</script>-->
+<script src="app.js"></script>
+</body>
+</html>
